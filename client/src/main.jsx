@@ -1,9 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { ThirdwebProvider } from '@thirdweb-dev/react';
+import { ThirdwebProvider, metamaskWallet } from '@thirdweb-dev/react';
 
 import { StateContextProvider } from './context';
+import { ThemeProvider } from './context/ThemeContext';
+import { UserProfileProvider } from './context/UserProfileContext';
 import App from './App';
 import './index.css';
 
@@ -14,11 +16,19 @@ const activeChain = "sepolia";
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-  <ThirdwebProvider clientId={clientId} activeChain={activeChain}> 
-    <Router>
-      <StateContextProvider>
-        <App />
-      </StateContextProvider>
-    </Router>
+  <ThirdwebProvider 
+    clientId={clientId} 
+    activeChain={activeChain}
+    supportedWallets={[metamaskWallet()]}
+  > 
+    <ThemeProvider>
+      <UserProfileProvider>
+        <Router>
+          <StateContextProvider>
+            <App />
+          </StateContextProvider>
+        </Router>
+      </UserProfileProvider>
+    </ThemeProvider>
   </ThirdwebProvider> 
 );

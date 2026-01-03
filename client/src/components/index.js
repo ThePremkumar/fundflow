@@ -6,5 +6,4 @@ export { default as DisplayCampaigns } from './DisplayCampaigns';
 export { default as FundCard } from './FundCard';
 export { default as CountBox } from './CountBox';
 export { default as Loader } from './Loader';
-
-
+export { default as ShareButton } from './ShareButton';

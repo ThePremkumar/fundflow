@@ -2,9 +2,26 @@ import React from 'react'
 
 const CountBox = ({ title, value }) => {
   return (
-    <div className="flex flex-col items-center w-[150px]">
-      <h4 className="font-epilogue font-bold text-[30px] text-white p-3 bg-[#1c1c24] rounded-t-[10px] w-full text-center truncate">{value}</h4>
-      <p className="font-epilogue font-normal text-[16px] text-[#808191] bg-[#28282e] px-3 py-2 w-full rouned-b-[10px] text-center">{title}</p>
+    <div className="
+      w-full p-5 rounded-2xl
+      bg-gradient-card border border-white/5
+      text-center
+      transition-all duration-300
+      hover:border-primary-500/30 hover:-translate-y-1
+    ">
+      <p className="
+        text-3xl font-bold
+        bg-gradient-to-r from-primary-400 to-purple-400
+        bg-clip-text text-transparent
+      ">
+        {value}
+      </p>
+      <p className="
+        text-sm font-medium text-slate-400
+        mt-2 capitalize
+      ">
+        {title}
+      </p>
     </div>
   )
 }

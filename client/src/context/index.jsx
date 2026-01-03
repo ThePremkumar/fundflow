@@ -1,25 +1,29 @@
 import React, { useContext, createContext, useEffect, useState } from 'react'; 
-import { useAddress, useContract, useMetamask, useDisconnect, useContractWrite } from '@thirdweb-dev/react';
+import { useAddress, useContract, useDisconnect, useContractWrite, useConnect, useConnectionStatus, metamaskWallet } from '@thirdweb-dev/react';
 import { ethers } from 'ethers';
 
 const StateContext = createContext();
+
+// Create metamask wallet config once
+const metamaskConfig = metamaskWallet();
 
 export const StateContextProvider = ({ children }) => {
   const { contract } = useContract('0xf7B9Cd11558C65BB1627aB9d96179612EA12CA8D'); 
   const { mutateAsync: createCampaign } = useContractWrite(contract, 'createCampaign');
 
   const address = useAddress();
-  const connect = useMetamask();
+  const connect = useConnect();
   const disconnect = useDisconnect();
+  const connectionStatus = useConnectionStatus();
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    if (address) {
+    if (address && connectionStatus === "connected") {
       setIsConnected(true);
     } else {
       setIsConnected(false);
     }
-  }, [address]);
+  }, [address, connectionStatus]);
 
   const connectWallet = async () => {
     if (!window.ethereum) {
@@ -28,7 +32,7 @@ export const StateContextProvider = ({ children }) => {
     }
 
     try {
-      await connect();
+      await connect(metamaskConfig);
     } catch (error) {
       console.error("Failed to connect to MetaMask", error);
     }
@@ -78,16 +82,22 @@ export const StateContextProvider = ({ children }) => {
     try {
       const campaigns = await contract.call('getCampaigns');
 
-      return campaigns.map((campaign, i) => ({
-        owner: campaign.owner,
-        title: campaign.title,
-        description: campaign.description,
-        target: ethers.utils.formatEther(campaign.target.toString()),
-        deadline: campaign.deadline.toNumber(),
-        amountCollected: ethers.utils.formatEther(campaign.amountCollected.toString()),
-        image: campaign.image,
-        pId: i
-      }));
+      return campaigns.map((campaign, i) => {
+        const deadline = campaign.deadline.toNumber();
+        // If deadline is in seconds (less than 10^12), convert to milliseconds
+        const normalizedDeadline = deadline < 1000000000000 ? deadline * 1000 : deadline;
+        
+        return {
+          owner: campaign.owner,
+          title: campaign.title,
+          description: campaign.description,
+          target: ethers.utils.formatEther(campaign.target.toString()),
+          deadline: normalizedDeadline,
+          amountCollected: ethers.utils.formatEther(campaign.amountCollected.toString()),
+          image: campaign.image,
+          pId: i
+        };
+      });
     } catch (error) {
       console.error("Error fetching campaigns", error);
       return [];

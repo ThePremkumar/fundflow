@@ -1,19 +1,36 @@
 import React from 'react'
 
 const FormField = ({ labelName, placeholder, inputType, isTextArea, value, handleChange }) => {
+  const inputClasses = `
+    w-full py-4 px-5
+    bg-dark-50 border border-white/10
+    rounded-xl
+    text-white text-[14px] font-medium
+    placeholder:text-slate-500
+    outline-none
+    transition-all duration-300
+    focus:border-primary-500/50 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.15)]
+    hover:border-white/20
+  `;
+
   return (
     <label className="flex-1 w-full flex flex-col">
       {labelName && (
-        <span className="font-epilogue font-medium text-[14px] leading-[22px] text-[#808191] mb-[10px]">{labelName}</span>
+        <span className="
+          font-medium text-[14px] leading-[22px]
+          text-slate-300 mb-3
+        ">
+          {labelName}
+        </span>
       )}
       {isTextArea ? (
         <textarea 
           required
           value={value}
           onChange={handleChange}
-          rows={10}
+          rows={6}
           placeholder={placeholder}
-          className="py-[15px] sm:px-[25px] px-[15px] outline-none border-[1px] border-[#3a3a43] bg-transparent font-epilogue text-white text-[14px] placeholder:text-[#4b5264] rounded-[10px] sm:min-w-[300px]"
+          className={`${inputClasses} resize-none min-h-[140px]`}
         />
       ) : (
         <input 
@@ -21,9 +38,9 @@ const FormField = ({ labelName, placeholder, inputType, isTextArea, value, handl
           value={value}
           onChange={handleChange}
           type={inputType}
-          step="0.1"
+          step="0.01"
           placeholder={placeholder}
-          className="py-[15px] sm:px-[25px] px-[15px] outline-none border-[1px] border-[#3a3a43] bg-transparent font-epilogue text-white text-[14px] placeholder:text-[#4b5264] rounded-[10px] sm:min-w-[300px]"
+          className={inputClasses}
         />
       )}
     </label>
